@@ -1,0 +1,265 @@
+/* Base Reset & Smooth Scroll */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0b0b0b; /* Fondo oscuro puro */
+    color: #e5e5e5;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* Header & Banner styling */
+.banner-container {
+    width: 100%;
+    background-color: #121212;
+    padding: 10px 0;
+    border-bottom: 1px solid #222;
+}
+
+.banner-container img {
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+    filter: grayscale(100%);
+    transition: filter 0.5s ease;
+}
+
+.banner-container img:hover {
+    filter: grayscale(0%); /* El color del banner vuelve al pasar el mouse */
+}
+
+/* Intros & Typography */
+.intro {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.intro h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.intro p {
+    color: #888;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Layout Flex Grid */
+.family-layout {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+}
+
+.family-layout > div {
+    flex: 1;
+    min-width: 300px;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Cards Design (Estilo estricto B&W) */
+.card {
+    background-color: #141414;
+    border: 1px solid #222;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #444;
+}
+
+.card h3 {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.card-tag {
+    display: inline-block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #888;
+    border-bottom: 1px solid #333;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #b3b3b3;
+}
+
+.card-list li {
+    color: #b3b3b3;
+    margin-bottom: 8px;
+}
+
+.mb-2 {
+    margin-bottom: 20px;
+}
+
+/* Media Components (Images & Videos) */
+.image-box img, .image-box video {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #222;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+}
+
+/* Form Layout Elements */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+form label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #aaa;
+}
+
+form input, form textarea {
+    background-color: #0d0d0d;
+    border: 1px solid #252525;
+    color: #fff;
+    padding: 12px;
+    border-radius: 6px;
+    font-family: inherit;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+form input:focus, form textarea:focus {
+    outline: none;
+    border-color: #666;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.05);
+}
+
+form button {
+    background-color: #ffffff;
+    color: #000000;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+form button:hover {
+    background-color: #1c1c1c;
+    color: #ffffff;
+    border: 1px solid #333;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 40px 0;
+    color: #555;
+    font-size: 0.9rem;
+    border-top: 1px solid #141414;
+}
+
+/* ==========================================================================
+   SCROLL-DRIVEN ANIMATIONS (DE LOS EXTREMOS EXTERNOS HACIA LA MITAD)
+   ========================================================================== */
+@keyframes slideFromLeft {
+    from { 
+        opacity: 0; 
+        transform: translateX(-150px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateX(0); 
+    }
+}
+
+@keyframes slideFromRight {
+    from { 
+        opacity: 0; 
+        transform: translateX(150px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateX(0); 
+    }
+}
+
+@keyframes slideFromBottom {
+    from { 
+        opacity: 0; 
+        transform: translateY(50px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Los encabezados y el formulario emergen desde abajo */
+    .intro, .form-container {
+        animation: slideFromBottom linear both;
+        animation-timeline: view();
+        animation-range: entry 5% cover 25%;
+    }
+    
+    /* El primer bloque de cada sección entra volando desde la izquierda externa */
+    .family-layout > div:first-child {
+        animation: slideFromLeft linear both;
+        animation-timeline: view();
+        animation-range: entry 5% cover 30%;
+    }
+
+    /* El segundo bloque entra volando desde la derecha externa */
+    .family-layout > div:last-child {
+        animation: slideFromRight linear both;
+        animation-timeline: view();
+        animation-range: entry 5% cover 30%;
+    }
+}
